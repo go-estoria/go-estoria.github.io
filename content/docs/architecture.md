@@ -107,7 +107,7 @@ Vendor-specific implementations live in [estoria-contrib](https://github.com/go-
 - **Snapshot stores** implement `snapshotstore.SnapshotStore`: PostgreSQL. Core ships `snapshotstore/memory` and `snapshotstore/eventstream` (snapshots stored as events).
 - **Aggregate caches** implement `aggregatestore.AggregateCache[S]`: Redis, Valkey, Freecache, BigCache.
 - **Transactional outboxes** ride the PostgreSQL and MongoDB event stores' transaction hooks for [reliable delivery](../cqrs#the-transactional-outbox) to external consumers.
-- **Checkpoint stores** implement `checkpointstore.Store`, persisting [projection progress](../projections#continuous-projections): PostgreSQL, SQLite, MongoDB. Core ships `checkpointstore/memory`; custom implementations over the read model's own database are verified by the `checkpointstore/storetest` suite.
+- **Checkpoint stores** implement `checkpointstore.Store`, persisting [projection progress](../projections#continuous-projections): PostgreSQL, SQLite, MongoDB. Core ships `checkpointstore/memory`; custom implementations over the read model's own database are verified by the `checkpointstore/storetest` suite. Stores that also implement `checkpointstore.TransactionalStore` (PostgreSQL, and the in-memory store) support [transactional checkpoints](../projections#transactional-checkpoints).
 - **Cutover setters and routers** implement `lifecycle.CutoverSetter` and `lifecycle.Router`, converging read routing on [recorded promotions and rollbacks](../projection-lifecycle#cutover).
 - **Telemetry wrappers** ([OpenTelemetry, Datadog](../telemetry)) instrument event, aggregate, and snapshot stores without changing their behavior.
 
@@ -127,6 +127,7 @@ Acceptance suites in `eventstore/storetest`, `snapshotstore/storetest`, and `che
 | `snapshotstore.SnapshotStore` | Snapshot persistence | `ReadSnapshot`, `WriteSnapshot` |
 | `projection.EventHandler` | Read-model event handling | `Handle` |
 | `checkpointstore.Store` | Projection progress | `Load`, `Save`, `Delete` |
+| `checkpointstore.TransactionalStore` | Checkpoints that commit with a handler's writes | `Begin`, plus those of `checkpointstore.Store` |
 | `lifecycle.Router` | Live-version routing | `Live` |
 
 ## Further Reading
