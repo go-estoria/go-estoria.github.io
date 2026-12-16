@@ -30,7 +30,7 @@ Checkpoint stores persist [projection progress](/docs/projections#continuous-pro
 | Checkpoint Store | Driver | Details |
 |------------------|--------|---------|
 | **[MongoDB](https://github.com/go-estoria/estoria-contrib/tree/main/mongodb/checkpointstore)** | [mongo-go-driver](https://github.com/mongodb/mongo-go-driver) | One document per projection; reads pinned to the primary, writes must be acknowledged. |
-| **[PostgreSQL](https://github.com/go-estoria/estoria-contrib/tree/main/postgres/checkpointstore)** | [pgx](https://github.com/jackc/pgx) | A single table, one row per projection. |
+| **[PostgreSQL](https://github.com/go-estoria/estoria-contrib/tree/main/postgres/checkpointstore)** | [pgx](https://github.com/jackc/pgx) | A single table, one row per projection. Supports [transactional checkpoints](/docs/projections#transactional-checkpoints). |
 | **[SQLite](https://github.com/go-estoria/estoria-contrib/tree/main/sqlite/checkpointstore)** | [modernc.org/sqlite](https://gitlab.com/cznic/sqlite) | A single table, one row per projection; no CGO required. |
 
 ### Snapshot Stores

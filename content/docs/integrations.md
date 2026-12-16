@@ -163,6 +163,8 @@ proc, err := processor.New(eventStore, checkpoints, id, handler)
 
 The SQLite store follows the same shape over `database/sql`. Both SQL stores keep one row per projection in a `projection_checkpoint` table, overridable with `WithTableName`.
 
+The PostgreSQL store also supports [transactional checkpoints](../projections#transactional-checkpoints), committing a handler's writes and the checkpoint in one transaction. Handlers retrieve that transaction with the [`pgxtx`](https://github.com/go-estoria/estoria-contrib/tree/main/postgres/pgxtx) package. Transactions use PostgreSQL's default isolation level unless you set another with `WithTxOptions`.
+
 The MongoDB store takes a collection directly — give it a name with a leading underscore when it shares a database with a multi-collection event store:
 
 ```go
